@@ -1,8 +1,10 @@
+import { experience } from './experience';
+
 /**
  * The stickers on the pencil case lid: achievements and teams. Each has a
  * die-cut sticker image in public/desk/stickers/<id>.png (white bubble
  * border) and a mesh named `Sticker_<id>` in the Blender scene. Hovering one
- * on the desk shows its three lines.
+ * on the desk shows its three lines. Jobs take theirs from content/experience.ts.
  */
 type Sticker = {
   id: string;
@@ -14,11 +16,18 @@ type Sticker = {
   when: string;
 };
 
+/** A sticker for one of the jobs in content/experience.ts. */
+function job(id: string, company: string): Sticker {
+  const entry = experience.find((e) => e.company === company);
+  if (!entry) throw new Error(`No job at "${company}" in content/experience.ts for sticker "${id}".`);
+  return { id, title: entry.company, role: entry.role, when: entry.when };
+}
+
 export const stickers: Sticker[] = [
-  { id: 'qualcomm', title: 'Qualcomm', role: 'Automotive Software Engineering Intern', when: 'May 2027 – August 2028' },
-  { id: 'interninsider', title: 'Intern Insider', role: 'Growth and Media', when: 'May 2026 – Aug 2026' },
+  job('qualcomm', 'Qualcomm'),
+  job('interninsider', 'Intern Insider'),
   { id: 'western', title: 'Western University', role: 'Software Engineering', when: 'Class of ’29' },
-  { id: 'sunstang', title: 'Western Sunstang', role: 'Driver Controls Lead', when: 'Jan 2025 – Present' },
+  job('sunstang', 'Western Sunstang'),
 ];
 
 export const stickerImage = (id: string) => `/desk/stickers/${id}.png`;

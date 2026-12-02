@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { returnToSimple } from "@/components/home/returnToSimple";
 
 const navLinks = [
   { href: '/about', label: 'about', section: '#about' },
@@ -34,8 +33,7 @@ export default function Navbar() {
         <Link
           href="/"
           onClick={(event) => {
-            // the name always leads to the simple landing page, never the start screen
-            returnToSimple();
+            // already home: just scroll back to the top
             if (!onHome) return;
             event.preventDefault();
             window.history.replaceState(null, '', '/');

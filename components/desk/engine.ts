@@ -78,7 +78,7 @@ const FOV = 32;
 const PITCH = THREE.MathUtils.degToRad(52);
 const TARGET = new THREE.Vector3(0, 0.0, 0.0);
 const FRAME_HALF_WIDTH = { wide: 0.5, narrow: 0.19 };
-const NO_SHADOW_CAST = new Set(['cd_shell', 'cd_cover', 'label_1', 'screen', 'sticky_face', 'sticky_tape', 'card_face', 'journal_label', 'mat', 'desk_wood', 'wall', 'wall_note_face', ...stickers.map((s) => `sticker_${s.id}`)]);
+const NO_SHADOW_CAST = new Set(['cd_shell', 'cd_cover', 'label_1', 'screen', 'sticky_face', 'sticky_tape', 'card_face', 'journal_label', 'mat', 'desk_wood', 'wall', 'wall_note_face']);
 const MAX_PIXEL_RATIO = 1.5;
 const DRAG_THRESHOLD_PX = 5;
 /** Padding (metres) around each part's invisible hit box. */

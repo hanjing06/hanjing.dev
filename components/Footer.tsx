@@ -1,10 +1,4 @@
-import { mailto, site } from '@/lib/site';
-
-const LINKS = [
-  { label: 'LinkedIn', href: site.linkedin.url, external: true },
-  { label: 'GitHub', href: site.github.profileUrl, external: true },
-  { label: 'Email', href: mailto, external: false },
-];
+import { contactLinks } from '@/lib/site';
 
 /** Contact links and copyright, on every page. */
 export default function Footer() {
@@ -12,7 +6,7 @@ export default function Footer() {
     <footer className="mt-auto w-full border-t border-black/10 bg-white">
       <div className="site-container flex flex-col gap-3 py-6 text-[15px] text-neutral-600 sm:flex-row sm:items-center sm:justify-between">
         <ul className="flex items-center gap-6">
-          {LINKS.map(({ label, href, external }) => (
+          {contactLinks.map(({ label, href, external }) => (
             <li key={label}>
               <a
                 href={href}

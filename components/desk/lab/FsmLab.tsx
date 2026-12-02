@@ -32,8 +32,8 @@ const NEXT = [
   [7, 5],
   [0, 5],
 ] as const;
-export const ON_SEQUENCE = [1, 0, 1, 0];
-export const OFF_SEQUENCE = [1, 0, 0, 0];
+const ON_SEQUENCE = [1, 0, 1, 0];
+const OFF_SEQUENCE = [1, 0, 0, 0];
 const SEGMENTS = ['a', 'b', 'c', 'd', 'e', 'f', 'g'] as const;
 /** Which segments light for each digit. */
 const DIGITS: Record<string, string> = { '0': 'abcdef', '1': 'bc', '2': 'abdeg', '3': 'abcdg', '4': 'bcfg', '5': 'acdfg', '6': 'acdefg', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg', ' ': '' };

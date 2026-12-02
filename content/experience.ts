@@ -1,7 +1,7 @@
 /**
  * Work experience for the experience section on the simple home page, newest
- * first. The desk's lid stickers (content/stickers.ts) show some of the same
- * roles: keep their dates in step.
+ * first. The desk's lid stickers (content/stickers.ts) read their roles and
+ * dates from here.
  */
 export type Experience = {
   company: string;

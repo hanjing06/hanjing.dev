@@ -3,27 +3,19 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
+import { linkWords } from '@/components/linkWords';
 import { aboutLinks, aboutParagraphs, aboutSignoff } from '@/content/about';
 import { mailto, site } from '@/lib/site';
 import { fadeUp, pageContainer } from '@/lib/motion';
 import { pageTitle, pageTop } from '@/lib/layout';
 import { reveal, type SectionProps } from './reveal';
 
-const LINK_WORDS = new RegExp(`(${Object.keys(aboutLinks).join('|')})`);
 const linkClass =
   'font-semibold text-neutral-700 underline decoration-black/30 underline-offset-4 transition-colors duration-200 hover:text-black hover:decoration-black';
 
 /** Turns the words listed in `aboutLinks` into links (also used on the desk's ID card). */
 export function withLinks(paragraph: string, className = linkClass) {
-  return paragraph.split(LINK_WORDS).map((part, i) =>
-    aboutLinks[part] ? (
-      <a key={i} href={aboutLinks[part]} target="_blank" rel="noopener noreferrer" className={className}>
-        {part}
-      </a>
-    ) : (
-      part
-    ),
-  );
+  return linkWords(paragraph, aboutLinks, className);
 }
 
 /** About: portrait and bio, signing off with a "say hi" email link. `children` render under the bio. */
@@ -34,7 +26,7 @@ export default function AboutSection({ heading = 'h1', inView = false, children 
       variants={pageContainer}
       {...reveal(inView)}
       id="about"
-      className={`site-container scroll-mt-16 ${inView ? 'py-16' : `${pageTop} pb-32`}`}
+      className={`site-container scroll-mt-16 ${inView ? 'pt-16 pb-24' : `${pageTop} pb-32`}`}
     >
       <Heading
         variants={fadeUp}

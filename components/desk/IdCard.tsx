@@ -3,17 +3,11 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { aboutParagraphs, aboutSignoff, idCard } from '@/content/about';
-import { mailto, site } from '@/lib/site';
+import { contactLinks, mailto, site } from '@/lib/site';
 import { withLinks } from '@/components/sections/AboutSection';
 import PickedUp from './PickedUp';
 
 const SERIF = "font-['Times_New_Roman',Times,serif]";
-
-const CONTACTS = [
-  { label: 'LinkedIn', href: site.linkedin.url, external: true },
-  { label: 'GitHub', href: site.github.profileUrl, external: true },
-  { label: 'Email', href: mailto, external: false },
-];
 
 const LINK = 'underline decoration-[#4f2683]/40 underline-offset-2 hover:decoration-[#4f2683]';
 
@@ -61,7 +55,7 @@ export default function IdCard({ onClose }: { onClose: () => void }) {
                   <p key={line} className="mt-[1.2cqw] text-[2.9cqw] leading-snug text-[#3c4440]">{line}</p>
                 ))}
                 <ul className="mt-auto flex gap-[4cqw] text-[2.7cqw]">
-                  {CONTACTS.map(({ label, href, external }) => (
+                  {contactLinks.map(({ label, href, external }) => (
                     <li key={label}>
                       <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={LINK}>
                         {label}

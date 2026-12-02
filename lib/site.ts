@@ -9,7 +9,6 @@ export const site = {
   emailLabel: 'hanjinglin8 [at] gmail [dot] com',
   github: {
     url: 'https://github.com/hanjing06',
-    profileUrl: 'https://www.github.com/hanjing06',
     label: 'github.com/hanjing06',
   },
   linkedin: {
@@ -19,3 +18,10 @@ export const site = {
 } as const;
 
 export const mailto = `mailto:${site.email}`;
+
+/** LinkedIn, GitHub and email, as shown in the footer and on the desk's ID card. */
+export const contactLinks = [
+  { label: 'LinkedIn', href: site.linkedin.url, external: true },
+  { label: 'GitHub', href: site.github.url, external: true },
+  { label: 'Email', href: mailto, external: false },
+];

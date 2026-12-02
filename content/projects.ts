@@ -11,11 +11,17 @@ export type Project = {
   cover: string;
   /** Optional Tailwind `object-position` class for the card image. */
   coverPosition?: string;
+  /** Date line under the title on the write-up, e.g. "2026 · Sunstang Driver Controls". */
+  meta: string;
+  /** GitHub repository, linked next to the write-up's title. */
+  repo?: string;
   tags: string[];
   /** Tools and skills listed at the end of the write-up. */
   tools: string[];
   /** The write-up's overview, as plain paragraphs (printed by the desk terminal). */
   overview: string[];
+  /** Words in the overview that link somewhere on the write-up (plain text in the desk terminal). */
+  links?: Record<string, string>;
   /** Browser title + search description for the project page. */
   seo: {
     title: string;
@@ -34,11 +40,13 @@ export const projects: Project[] = [
     title: 'Ratatouille',
     summary: 'Engineering a wearable that learns and teaches you how to cook.',
     cover: '/projects/ratatouille/cover.jpg',
+    meta: 'November 2026 · Hack Western 13',
+    repo: 'https://github.com/dwseoh/ratatouille',
     tags: ['Embedded Systems', 'Computer Vision', 'AI'],
     tools: ['ESP32', 'ESP32-S3', 'C++', 'Python', 'YOLO-World', 'OpenCV', 'PyTorch', 'Pipecat', 'Deepgram', 'Silero VAD', 'Claude API', 'FastAPI', 'React', 'KiCad', 'OpenSCAD', '3D Printing'],
     overview: [
       'Built at Hack Western 13 by a team of three, Ratatouille is a chest-worn cooking coach for anyone a written recipe gets in the way of: you talk to it, its camera watches your counter, and it points a red laser at the next ingredient. An ESP32 camera and an ESP32-S3 driving pan/tilt servos, the laser and a small display stream over Wi-Fi to a Python hub on a laptop, which runs object detection, the voice pipeline, and Claude as the coach.',
-      'Ask "where’s the lime?" and a local intent router moves the laser before Claude has even answered, while Pipecat, Silero VAD and Deepgram stream speech both ways so replies land in about 1 to 1.5 s. Off-the-shelf YOLO-World found almost nothing in our cheap camera’s frames, so we fine-tuned it on a few hundred of our own, taking detection from near 0% to 90–100%.',
+      'Ask “where’s the lime?” and a local intent router moves the laser before Claude has even answered, while Pipecat, Silero VAD and Deepgram stream speech both ways so replies land in about 1 to 1.5 s. Off-the-shelf YOLO-World found almost nothing in our cheap camera’s frames, so we fine-tuned it on a few hundred of our own, taking detection from near 0% to 90–100%.',
     ],
     seo: {
       title: 'Ratatouille',
@@ -50,6 +58,8 @@ export const projects: Project[] = [
     title: 'Sunstang VCU 2026',
     summary: 'Designing the vehicle control unit for a solar powered car.',
     cover: '/projects/sunstang-vcu-2026/thumbnail.jpeg',
+    meta: '2026 · Sunstang Driver Controls',
+    repo: 'https://github.com/hanjing06/Sunstang-VCU-2026',
     tags: ['Embedded Systems', 'PCB Design', 'Hardware'],
     tools: ["KiCad", "STM32", "Embedded C", "GPIO Control", "CAN", "UART"],
     overview: [
@@ -68,6 +78,8 @@ export const projects: Project[] = [
     summary:
       'Developing a computer vision program that detects the bar path of your squat.',
     cover: '/projects/the-perfect-squat/cover.jpg',
+    meta: 'Ongoing · Passion Project',
+    repo: 'https://github.com/hanjing06/the-perfect-squat',
     tags: ['Computer Vision', 'Machine Learning'],
     tools: ["OpenCV", "Python", "YOLOv8", "PyTorch", "NumPy", "RoboFlow", "Google Colab"],
     overview: [
@@ -75,6 +87,7 @@ export const projects: Project[] = [
       "That's when 'The Perfect Squat' came alive.",
       "A computer vision system that analyzes barbell trajectory during a squat using the YOLOv8 pose model and OpenCV to process videos.",
     ],
+    links: { 'Mats Leis': 'https://www.linkedin.com/in/mats-leis-4b9911271/' },
     seo: {
       title: 'The Perfect Squat',
       description:
@@ -88,6 +101,7 @@ export const projects: Project[] = [
       'Designing and implementing a digital logic sequence detector with a Moore FSM.',
     cover: '/projects/moore-fsm-sequence-detector/cover.jpg',
     coverPosition: 'object-top',
+    meta: '2025 · ECE2277A Digital Logic Systems',
     tags: ['Digital Logic', 'FPGA', 'FSM Design'],
     tools: ["Altera Quartus", "DE10-Standard", "Moore FSM", "D Flip-Flops", "Karnaugh Maps", "Boolean Algebra", "Gate-Level Design", "FPGA Implementation", "Testing", "Debugging", "Verification", "Simulation"],
     overview: [

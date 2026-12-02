@@ -4,10 +4,11 @@ import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { projectHref, projects } from "@/content/projects";
-import { createFadeUp, easeFade, staggerContainer } from "@/lib/motion";
+import { easeFade, fadeUp, staggerContainer } from "@/lib/motion";
+import { pageTitle, pageTop } from '@/lib/layout';
+import { reveal, type SectionProps } from './reveal';
 
 const container = staggerContainer(0.1, 0.08);
-const fadeUp = createFadeUp();
 
 const projectCard: Variants = {
   hidden: { opacity: 0 },
@@ -30,9 +31,6 @@ const projectCard: Variants = {
   },
 };
 
-import { pageTitle, pageTop } from '@/lib/layout';
-import { reveal, type SectionProps } from './reveal';
-
 /** Projects: a card grid linking to each write-up. */
 export default function ProjectsSection({ heading = 'h1', inView = false }: SectionProps) {
   const Heading = heading === 'h1' ? motion.h1 : motion.h2;
@@ -41,7 +39,7 @@ export default function ProjectsSection({ heading = 'h1', inView = false }: Sect
               variants={container}
               {...reveal(inView)}
               id="projects"
-              className={`site-container scroll-mt-16 ${inView ? 'pt-16 pb-24' : `${pageTop} pb-32`}`}
+              className={`site-container scroll-mt-16 ${inView ? 'py-16' : `${pageTop} pb-32`}`}
             >
 
         <Heading

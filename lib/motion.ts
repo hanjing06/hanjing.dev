@@ -22,7 +22,7 @@ export function staggerContainer(
  * Child variant: a plain opacity fade. Opacity alone stays on the GPU; the
  * old rise + blur repainted every frame and stuttered.
  */
-export function createFadeUp(ease: CubicBezier = easeFade, delay?: number): Variants {
+export function createFadeUp(delay?: number): Variants {
   return {
     hidden: { opacity: 0 },
     show: {
@@ -30,7 +30,7 @@ export function createFadeUp(ease: CubicBezier = easeFade, delay?: number): Vari
       transition: {
         duration: 0.5,
         ...(delay === undefined ? {} : { delay }),
-        ease,
+        ease: easeFade,
       },
     },
   };

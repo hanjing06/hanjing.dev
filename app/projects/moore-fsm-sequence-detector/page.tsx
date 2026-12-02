@@ -1,16 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
-import ArticleTableOfContents from '@/components/ArticleTableOfContents';
 import ExpandableImage from '@/components/ExpandableImage';
-import { getProject } from '@/content/projects';
-import { backLink, detailTop, pageTitle } from '@/lib/layout';
-import { articleContainer, fadeUp } from '@/lib/motion';
+import ProjectArticle, { ArticleSection, Divider, Prose } from '@/components/ProjectArticle';
+import { fadeUp } from '@/lib/motion';
 
-const tags = ['Digital Logic', 'FPGA', 'FSM Design'];
-const { tools } = getProject('moore-fsm-sequence-detector');
-const articleSections = [
+const sections = [
   { id: 'overview', title: 'Overview' },
   { id: 'state-design', title: 'State design' },
   { id: 'logic-minimization', title: 'Logic minimization' },
@@ -18,304 +13,137 @@ const articleSections = [
   { id: 'takeaways', title: 'Takeaways' },
 ];
 
-type ProjectImage = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  caption?: string;
-};
-
-const projectImages = {
-  cover: {
-    src: '/projects/moore-fsm-sequence-detector/cover.jpg',
-    alt: 'DE10-Standard FPGA board used for the Moore FSM sequence detector',
-    width: 2268,
-    height: 3024,
-  },
-  stateDiagram: {
-    src: '/projects/moore-fsm-sequence-detector/state-diagram.png',
-    alt: 'State diagram showing the bit sequences and Moore FSM states S0 through S7',
-    width: 1600,
-    height: 1284,
-    caption:
-      'State diagram showing the target sequence, output states, and transitions.',
-  },
-  kMaps: {
-    src: '/projects/moore-fsm-sequence-detector/k-maps.jpg',
-    alt: 'Karnaugh maps and simplified Boolean equations for the Moore FSM',
-    width: 1530,
-    height: 2009,
-    caption: 'K-maps used to simplify the next-state and output logic.',
-  },
-  quartusSchematic: {
-    src: '/projects/moore-fsm-sequence-detector/quartus-schematic.png',
-    alt: 'Quartus schematic for the Moore FSM sequence detector circuit',
-    width: 1928,
-    height: 994,
-    caption:
-      'Quartus gate-level schematic with D flip-flops, combinational logic, pins, and output z.',
-  },
-  waveform: {
-    src: '/projects/moore-fsm-sequence-detector/simulation-waveform.png',
-    alt: 'Quartus simulation waveform for CLK, Rx, x, and z',
-    width: 1816,
-    height: 504,
-    caption: 'Simulation waveform verifying the detector output z.',
-  },
-} satisfies Record<string, ProjectImage>;
-
 export default function MooreFsmPage() {
   return (
-    <main className="min-h-screen">
-      <motion.section
-        variants={articleContainer}
-        initial="hidden"
-        animate="show"
-        className={`site-container min-w-0 break-words ${detailTop} pb-16 sm:pb-24`}
-      >
-        <motion.div variants={fadeUp}>
-          <Link
-            href="/projects"
-            className={backLink}
-          >
-            ← back to projects
-          </Link>
-        </motion.div>
-
-        <motion.h1
-          variants={fadeUp}
-          className={pageTitle}
-        >
-          Moore FSM: A sequence detector
-        </motion.h1>
-
-        <motion.p
-          variants={fadeUp}
-          className="mt-3 text-lg text-neutral-600"
-        >
-          Designing a finite state machine that detects a bit sequence, compares
-          state assignments, and verifies the final circuit in Quartus.
-        </motion.p>
-
-        <motion.p variants={fadeUp} className="mt-4 text-sm text-neutral-600">
-          2025 · ECE2277A Digital Logic Systems
-        </motion.p>
-
-        <motion.div variants={fadeUp} className="mt-5 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="bg-[#e0b24c] px-3 py-1 text-xs text-black"
-            >
-              {tag}
-            </span>
-          ))}
-        </motion.div>
-
-        <motion.div
-          variants={fadeUp}
-          className="mt-16 border-t border-black/10"
-        />
-
-        <motion.div variants={fadeUp} className="mt-14">
+    <ProjectArticle
+      slug="moore-fsm-sequence-detector"
+      sections={sections}
+      hero={
+        <>
+          <Divider />
+          <motion.div variants={fadeUp} className="mt-14">
+            <ExpandableImage
+              src="/projects/moore-fsm-sequence-detector/cover.jpg"
+              alt="DE10-Standard FPGA board used for the Moore FSM sequence detector"
+              width={2268}
+              height={3024}
+              priority
+              className="h-[420px] w-full object-cover object-top sm:h-[560px]"
+            />
+          </motion.div>
+        </>
+      }
+    >
+      <Divider />
+      <ArticleSection id="state-design" title="Building the state design">
+        <Prose>
+          <p>
+            I started by mapping the detector into states that represented how
+            much of the current sequence had already been matched. Because the
+            output in a Moore FSM depends on state instead of the immediate
+            input, the state diagram had to carry both progress through the
+            bit pattern and whether the output should be active.
+          </p>
+          <p>
+            From there, I built a state table with current state, next state
+            for x = 0 and x = 1, and output z. This made the design easier to
+            reason about before touching gates: every transition had a clear
+            purpose, and every output value could be traced back to a named
+            state.
+          </p>
+        </Prose>
+        <div className="mt-10">
           <ExpandableImage
-            {...projectImages.cover}
-            priority
-            className="h-[420px] w-full object-cover object-top sm:h-[560px]"
+            src="/projects/moore-fsm-sequence-detector/state-diagram.png"
+            alt="State diagram showing the bit sequences and Moore FSM states S0 through S7"
+            width={1600}
+            height={1284}
+            caption="State diagram showing the target sequence, output states, and transitions."
           />
-        </motion.div>
+        </div>
+      </ArticleSection>
 
-        <motion.div
-          variants={fadeUp}
-          className="mt-16 border-t border-black/10"
-        />
+      <Divider />
+      <ArticleSection id="logic-minimization" title="Comparing state assignments">
+        <Prose>
+          <p>
+            I compared a guideline-based state assignment against a Gray-code
+            assignment. The goal was to keep related states adjacent where it
+            helped reduce the final logic, then use Karnaugh maps to derive
+            the D flip-flop input equations and output equation.
+          </p>
+          <p>
+            The selected implementation used three D flip-flops and simplified
+            sum-of-products equations for Q1+, Q2+, Q3+, and z. After
+            counting the required gates and gate inputs, the guideline-based
+            assignment came out as the cleaner and lower-cost option, so that
+            became the circuit I implemented.
+          </p>
+        </Prose>
+        <div className="mt-10">
+          <ExpandableImage
+            src="/projects/moore-fsm-sequence-detector/k-maps.jpg"
+            alt="Karnaugh maps and simplified Boolean equations for the Moore FSM"
+            width={1530}
+            height={2009}
+            caption="K-maps used to simplify the next-state and output logic."
+          />
+        </div>
+      </ArticleSection>
 
-        <ArticleTableOfContents sections={articleSections} />
+      <Divider />
+      <ArticleSection id="implementation" title="Implementing and verifying the circuit">
+        <Prose>
+          <p>
+            The final circuit was implemented structurally in Quartus with
+            D flip-flops, AND gates, OR gates, and inverters. I kept the logic
+            organized around the derived equations so the schematic stayed
+            readable and each signal could be debugged from input x through
+            the next-state logic.
+          </p>
+          <p>
+            Verification came through waveform simulation. The test sequence
+            stepped through the expected states on clock edges, then drove z
+            high only after the valid pattern was received. That simulation
+            was the bridge between the handwritten logic work and the FPGA
+            implementation.
+          </p>
+        </Prose>
+        <div className="mt-10 space-y-10">
+          <ExpandableImage
+            src="/projects/moore-fsm-sequence-detector/quartus-schematic.png"
+            alt="Quartus schematic for the Moore FSM sequence detector circuit"
+            width={1928}
+            height={994}
+            caption="Quartus gate-level schematic with D flip-flops, combinational logic, pins, and output z."
+          />
+          <ExpandableImage
+            src="/projects/moore-fsm-sequence-detector/simulation-waveform.png"
+            alt="Quartus simulation waveform for CLK, Rx, x, and z"
+            width={1816}
+            height={504}
+            caption="Simulation waveform verifying the detector output z."
+          />
+        </div>
+      </ArticleSection>
 
-        <motion.section
-          id="overview"
-          variants={fadeUp}
-          className="scroll-mt-32 pt-14"
-        >
-          <h2 className="text-2xl text-black">Overview</h2>
-          <div className="mt-6 space-y-5 text-base leading-relaxed text-neutral-700">
-            <p>
-              This project was a complete Moore finite state machine sequence
-              detector for ECE2277A. The circuit reads one input bit at a time,
-              turns the output on after detecting a target four-bit sequence,
-              and keeps that output high until a second four-bit sequence turns
-              it back off.
-            </p>
-            <p>
-              The interesting part was not only making the detector function.
-              The assignment required two state-assignment strategies, Boolean
-              simplification, gate-cost comparison, a structural implementation
-              in Quartus, and a simulation waveform that proved the selected
-              design behaved correctly.
-            </p>
-          </div>
-        </motion.section>
-
-        <motion.div
-          variants={fadeUp}
-          className="mt-16 border-t border-black/10"
-        />
-
-        <motion.section
-          id="state-design"
-          variants={fadeUp}
-          className="scroll-mt-32 pt-14"
-        >
-          <h2 className="text-2xl text-black">
-            Building the state design
-          </h2>
-          <div className="mt-6 space-y-5 text-base leading-relaxed text-neutral-700">
-            <p>
-              I started by mapping the detector into states that represented how
-              much of the current sequence had already been matched. Because the
-              output in a Moore FSM depends on state instead of the immediate
-              input, the state diagram had to carry both progress through the
-              bit pattern and whether the output should be active.
-            </p>
-            <p>
-              From there, I built a state table with current state, next state
-              for x = 0 and x = 1, and output z. This made the design easier to
-              reason about before touching gates: every transition had a clear
-              purpose, and every output value could be traced back to a named
-              state.
-            </p>
-          </div>
-
-          <div className="mt-10">
-            <ExpandableImage
-              {...projectImages.stateDiagram}
-            />
-          </div>
-        </motion.section>
-
-        <motion.div
-          variants={fadeUp}
-          className="mt-16 border-t border-black/10"
-        />
-
-        <motion.section
-          id="logic-minimization"
-          variants={fadeUp}
-          className="scroll-mt-32 pt-14"
-        >
-          <h2 className="text-2xl text-black">
-            Comparing state assignments
-          </h2>
-          <div className="mt-6 space-y-5 text-base leading-relaxed text-neutral-700">
-            <p>
-              I compared a guideline-based state assignment against a Gray-code
-              assignment. The goal was to keep related states adjacent where it
-              helped reduce the final logic, then use Karnaugh maps to derive
-              the D flip-flop input equations and output equation.
-            </p>
-            <p>
-              The selected implementation used three D flip-flops and simplified
-              sum-of-products equations for Q1+, Q2+, Q3+, and z. After
-              counting the required gates and gate inputs, the guideline-based
-              assignment came out as the cleaner and lower-cost option, so that
-              became the circuit I implemented.
-            </p>
-          </div>
-
-          <div className="mt-10">
-            <ExpandableImage
-              {...projectImages.kMaps}
-            />
-          </div>
-        </motion.section>
-
-        <motion.div
-          variants={fadeUp}
-          className="mt-16 border-t border-black/10"
-        />
-
-        <motion.section
-          id="implementation"
-          variants={fadeUp}
-          className="scroll-mt-32 pt-14"
-        >
-          <h2 className="text-2xl text-black">
-            Implementing and verifying the circuit
-          </h2>
-          <div className="mt-6 space-y-5 text-base leading-relaxed text-neutral-700">
-            <p>
-              The final circuit was implemented structurally in Quartus with
-              D flip-flops, AND gates, OR gates, and inverters. I kept the logic
-              organized around the derived equations so the schematic stayed
-              readable and each signal could be debugged from input x through
-              the next-state logic.
-            </p>
-            <p>
-              Verification came through waveform simulation. The test sequence
-              stepped through the expected states on clock edges, then drove z
-              high only after the valid pattern was received. That simulation
-              was the bridge between the handwritten logic work and the FPGA
-              implementation.
-            </p>
-          </div>
-
-          <div className="mt-10 space-y-10">
-            <ExpandableImage
-              {...projectImages.quartusSchematic}
-            />
-            <ExpandableImage
-              {...projectImages.waveform}
-            />
-          </div>
-        </motion.section>
-
-        <motion.div
-          variants={fadeUp}
-          className="mt-16 border-t border-black/10"
-        />
-
-        <motion.section
-          id="takeaways"
-          variants={fadeUp}
-          className="scroll-mt-32 pt-14"
-        >
-          <h2 className="text-2xl text-black">Takeaways</h2>
-          <div className="mt-6 space-y-5 text-base leading-relaxed text-neutral-700">
-            <p>
-              This project made digital logic feel less abstract. A small change
-              in state assignment could affect the amount of hardware needed,
-              and the cleanest design was the one that stayed traceable from
-              state diagram to truth table to K-map to schematic.
-            </p>
-            <p>
-              It also gave me practice communicating engineering tradeoffs. The
-              final answer was not just a working detector; it was a reasoned
-              choice between two implementations, backed by cost analysis and
-              verified through simulation.
-            </p>
-          </div>
-        </motion.section>
-
-        <motion.div
-          variants={fadeUp}
-          className="mt-16 border-t border-black/10"
-        />
-
-        <motion.section variants={fadeUp} className="mt-14 pb-8">
-          <h2 className="text-2xl text-black">Tools & Skills</h2>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {tools.map((tool) => (
-              <span
-                key={tool}
-                className="bg-[#e0b24c] px-3 py-1 text-xs text-black"
-              >
-                {tool}
-              </span>
-            ))}
-          </div>
-        </motion.section>
-      </motion.section>
-    </main>
+      <Divider />
+      <ArticleSection id="takeaways" title="Takeaways">
+        <Prose>
+          <p>
+            This project made digital logic feel less abstract. A small change
+            in state assignment could affect the amount of hardware needed,
+            and the cleanest design was the one that stayed traceable from
+            state diagram to truth table to K-map to schematic.
+          </p>
+          <p>
+            It also gave me practice communicating engineering tradeoffs. The
+            final answer was not just a working detector; it was a reasoned
+            choice between two implementations, backed by cost analysis and
+            verified through simulation.
+          </p>
+        </Prose>
+      </ArticleSection>
+    </ProjectArticle>
   );
 }
