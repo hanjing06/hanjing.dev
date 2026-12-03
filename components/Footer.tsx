@@ -1,6 +1,7 @@
+import ViewCount from '@/components/ViewCount';
 import { contactLinks } from '@/lib/site';
 
-/** Contact links and copyright, on every page. */
+/** Contact links, copyright and the site's view count, on every page. */
 export default function Footer() {
   return (
     <footer className="mt-auto w-full border-t border-black/10 bg-white">
@@ -19,7 +20,10 @@ export default function Footer() {
           ))}
         </ul>
 
-        <div>© 2026 Hanjing Lin.</div>
+        <div>
+          © 2026 Hanjing Lin.
+          <ViewCount page="site" reads={false} prefix=" · " />
+        </div>
       </div>
     </footer>
   );

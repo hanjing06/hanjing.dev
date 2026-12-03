@@ -8,6 +8,7 @@ const post = getPost('introduction');
 export default function BlogIntroductionPage() {
   return (
     <BlogPost
+      slug={post.slug}
       kicker={post.kicker}
       title={post.title}
       cover={{

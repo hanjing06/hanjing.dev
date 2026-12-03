@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import ArticleTableOfContents from '@/components/ArticleTableOfContents';
+import ViewCount, { ReadMarker } from '@/components/ViewCount';
 import { linkWords } from '@/components/linkWords';
 import { getProject } from '@/content/projects';
 import { backLink, detailTop, pageTitle } from '@/lib/layout';
@@ -61,6 +62,7 @@ type ProjectArticleProps = {
  * The frame of every project write-up, filled from content/projects.ts: back
  * link, title (and GitHub link), summary, date line, tags, table of contents (if any),
  * the overview, then the page's own sections, and its tools and skills last.
+ * The date line ends with the page's view and read counts.
  */
 export default function ProjectArticle({ slug, sections, hero, children }: ProjectArticleProps) {
   const { title, summary, meta, repo, tags, tools, overview, links } = getProject(slug);
@@ -98,6 +100,7 @@ export default function ProjectArticle({ slug, sections, hero, children }: Proje
         </motion.p>
         <motion.p variants={fadeUp} className="mt-4 text-sm text-neutral-600">
           {meta}
+          <ViewCount page={`project/${slug}`} prefix=" · " />
         </motion.p>
         <motion.div variants={fadeUp}>
           <Tags items={tags} className="mt-5" />
@@ -123,6 +126,7 @@ export default function ProjectArticle({ slug, sections, hero, children }: Proje
           <h2 className="text-2xl text-black">Tools & Skills</h2>
           <Tags items={tools} className="mt-5" />
         </motion.section>
+        <ReadMarker page={`project/${slug}`} />
       </motion.section>
     </main>
   );
