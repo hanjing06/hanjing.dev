@@ -4,20 +4,21 @@ import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { projectHref, projects } from "@/content/projects";
-import { easeFade, fadeUp, staggerContainer } from "@/lib/motion";
+import { easeFade, fadeUp, settle, staggerContainer } from "@/lib/motion";
 import { pageTitle, pageTop } from '@/lib/layout';
 import { reveal, type SectionProps } from './reveal';
 
-const container = staggerContainer(0.1, 0.08);
+const container = staggerContainer(0.04, 0);
 
 const projectCard: Variants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 0, filter: 'blur(4px)' },
   show: (index: number) => ({
     opacity: 1,
+    filter: 'blur(0px)',
     y: 0,
     transition: {
-      duration: 0.5,
-      delay: index * 0.12,
+      duration: settle,
+      delay: index * 0.04,
       ease: easeFade,
     },
   }),

@@ -49,8 +49,8 @@ export function ArticleSection({ id, title, children }: { id: string; title: str
 
 type ProjectArticleProps = {
   slug: string;
-  /** Table of contents; "overview" is always first. */
-  sections: { id: string; title: string }[];
+  /** Table of contents; "overview" is always first. Leave out on a page with only the overview. */
+  sections?: { id: string; title: string }[];
   /** Between the header and the table of contents (a cover photo, usually). */
   hero?: ReactNode;
   /** Everything after the overview. */
@@ -59,7 +59,7 @@ type ProjectArticleProps = {
 
 /**
  * The frame of every project write-up, filled from content/projects.ts: back
- * link, title (and GitHub link), summary, date line, tags, table of contents,
+ * link, title (and GitHub link), summary, date line, tags, table of contents (if any),
  * the overview, then the page's own sections, and its tools and skills last.
  */
 export default function ProjectArticle({ slug, sections, hero, children }: ProjectArticleProps) {
@@ -78,10 +78,11 @@ export default function ProjectArticle({ slug, sections, hero, children }: Proje
           </Link>
         </motion.div>
 
-        <motion.div variants={fadeUp} className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
+        <motion.div variants={fadeUp} className="flex min-w-0 items-start gap-3 sm:gap-4">
           <h1 className={`min-w-0 ${pageTitle}`}>{title}</h1>
           {repo ? (
-            <a href={repo} target="_blank" rel="noopener noreferrer" className="-m-2 inline-flex size-11 shrink-0 items-center justify-center">
+            // one title line tall, so the icon sits centred on the first line even when the title wraps
+            <a href={repo} target="_blank" rel="noopener noreferrer" className="-mx-2 flex h-12 shrink-0 items-center px-2 sm:h-15">
               <Image
                 src="/icons/github.png"
                 alt={`${title} on GitHub`}
@@ -105,7 +106,7 @@ export default function ProjectArticle({ slug, sections, hero, children }: Proje
         {hero}
 
         <Divider />
-        <ArticleTableOfContents sections={sections} />
+        {sections ? <ArticleTableOfContents sections={sections} /> : null}
 
         <ArticleSection id="overview" title="Overview">
           <Prose>

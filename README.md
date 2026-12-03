@@ -59,9 +59,9 @@ Import shared code with the `@/` alias, e.g. `import { fadeUp } from '@/lib/moti
 
 1. **Register it** in `content/projects.ts`. Add an entry with `slug`, `title`, `summary`, `cover`, `meta` (the date line), `repo` (optional), `tags`, `tools`, `overview`, and `seo`. The order of the array is the order on `/projects`. This one entry adds the card to the index, the URL to the sitemap, the page's header, overview and tools, and the project's folder in the desk terminal.
 2. **Add images** to `public/projects/<slug>/`. Name the card image `cover.jpg`.
-3. **Create the page.** Copy an existing project folder (for example `app/projects/ratatouille/`) to `app/projects/<slug>/`:
+3. **Create the page.** Copy an existing project folder (for example `app/projects/the-perfect-squat/`) to `app/projects/<slug>/`:
    - `layout.tsx`: change the slug in `projectMetadata('<slug>')`.
-   - `page.tsx`: render `<ProjectArticle slug="<slug>" sections={...}>` with the sections after the overview as children (`ArticleSection`, `Divider`, `Prose` from `components/ProjectArticle.tsx`). Keep `sections` in step with each `ArticleSection` `id`, which keeps the table of contents in sync.
+   - `page.tsx`: render `<ProjectArticle slug="<slug>" sections={...}>` with the sections after the overview as children (leave `sections` out when the page is only the overview, like Ratatouille) (`ArticleSection`, `Divider`, `Prose` from `components/ProjectArticle.tsx`). Keep `sections` in step with each `ArticleSection` `id`, which keeps the table of contents in sync.
 
 ## Adding a blog post
 
