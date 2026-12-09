@@ -22,7 +22,7 @@ export default function Footer() {
 
         <div>
           © 2026 Hanjing Lin.
-          <ViewCount page="site" reads={false} prefix=" · " />
+          <ViewCount page="site" prefix=" · " />
         </div>
       </div>
     </footer>

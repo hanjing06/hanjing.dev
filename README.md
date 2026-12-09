@@ -44,7 +44,7 @@ lib/
   motion.ts              Shared Framer Motion variants and easings
   metadata.ts            pageMetadata() helper for per-route metadata
   redis.ts               Redis over REST, shared by the guest book and view counts
-  views.ts               View and read counts (see "View counts" below)
+  views.ts               View counts (see "View counts" below)
 
 public/                  Static assets, grouped by page
   about/                 About-page images
@@ -103,12 +103,11 @@ Email, GitHub, LinkedIn, and the site URL are all in `lib/site.ts`.
 
 ## View counts
 
-The footer shows the site's total views, and every project and blog post shows its views and reads in its date line (`components/ViewCount.tsx`, counted by `app/api/views` and stored by `lib/views.ts`).
+The footer shows the site's total views, and every project shows its views and every blog post its reads (`components/ViewCount.tsx`, counted by `app/api/views` and stored by `lib/views.ts`): at the end of a project's date line, and under a post's kicker.
 
-- **A view** is someone opening the page. **A read** is someone reaching the end of the write-up (`ReadMarker`, after Tools & Skills on projects and the signature on posts) after at least 30 seconds on the page.
 - Each visitor counts once per page per day. A visitor is a salted hash of their IP address, browser and the date: no cookies, nothing personal stored, and nothing links one day to the next. Set `VIEWS_SALT` to any secret string in production.
 - Bots, crawlers and link previews don't count, only pages listed in `content/projects.ts` and `content/posts.ts` (plus `site`) can be counted, and one address is capped at 60 counts per 10 minutes.
-- Storage is the same as the guest book: Redis when `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` / `KV_REST_API_TOKEN`) are set, otherwise `.data/views.json` locally. Counts live in `counts:<page>` hashes (`views`, `reads`).
+- Storage is the same as the guest book: Redis when `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` / `KV_REST_API_TOKEN`) are set, otherwise `.data/views.json` locally. Each page's total is `hanjing.dev:views:<page>`. Every key the site writes starts with `hanjing.dev:` (`lib/redis.ts`), so the database can be shared with other projects.
 - A new project or post is counted automatically. A new blog post page passes `slug={post.slug}` to `BlogPost`.
 
 ## Spotify (the CD on the desk)

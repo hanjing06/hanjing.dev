@@ -3,12 +3,12 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import ViewCount, { ReadMarker } from '@/components/ViewCount';
+import ViewCount from '@/components/ViewCount';
 import { backLink, detailTop, pageTitle } from '@/lib/layout';
 import { pageContainer, fadeUp } from '@/lib/motion';
 
 type BlogPostProps = {
-  /** Folder name under `app/blog/`, for the view and read counts. */
+  /** Folder name under `app/blog/`, for the read count. */
   slug: string;
   /** Small line under the title, e.g. "start here - july 2026". */
   kicker: string;
@@ -19,7 +19,7 @@ type BlogPostProps = {
   signature?: string;
 };
 
-/** Layout shared by every blog post: back link, title, kicker, view and read counts, hero, body. */
+/** Layout shared by every blog post: back link, title, kicker, read count, hero, body. */
 export default function BlogPost({
   slug,
   kicker,
@@ -60,7 +60,7 @@ export default function BlogPost({
             {kicker}
           </motion.p>
           <motion.p variants={fadeUp} className="mt-2 min-h-5 text-sm text-neutral-500">
-            <ViewCount page={`blog/${slug}`} />
+            <ViewCount page={`blog/${slug}`} noun="read" />
           </motion.p>
 
           <motion.div
@@ -87,7 +87,6 @@ export default function BlogPost({
 
             <p className="pt-4 text-neutral-700">{signature}</p>
           </motion.div>
-          <ReadMarker page={`blog/${slug}`} />
         </div>
       </motion.article>
     </main>

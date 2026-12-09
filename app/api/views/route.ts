@@ -1,4 +1,4 @@
-import { count, countedPages, totals, visitorId, type Kind } from '@/lib/views';
+import { countView, countedPages, views, visitorId } from '@/lib/views';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,23 +16,22 @@ function tooMany(ip: string) {
   return times.length >= RATE.max;
 }
 
-/** `POST /api/views { page, kind: 'views' | 'reads' }` counts it (once a day per visitor) → `{ views, reads }`. */
+/** `POST /api/views { page }` counts a view (once a day per visitor) → `{ views }`. */
 export async function POST(request: Request) {
-  let body: { page?: unknown; kind?: unknown };
+  let body: { page?: unknown };
   try {
     body = await request.json();
   } catch {
     return Response.json({ error: 'bad request' }, { status: 400 });
   }
   const page = typeof body.page === 'string' ? body.page : '';
-  const kind: Kind | null = body.kind === 'views' || body.kind === 'reads' ? body.kind : null;
-  if (!countedPages.has(page) || !kind) return Response.json({ error: 'bad request' }, { status: 400 });
+  if (!countedPages.has(page)) return Response.json({ error: 'bad request' }, { status: 400 });
 
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
   const userAgent = request.headers.get('user-agent') ?? '';
   try {
-    if (BOT.test(userAgent) || tooMany(ip)) return Response.json(await totals(page));
-    return Response.json(await count(page, kind, visitorId(ip, userAgent)));
+    if (BOT.test(userAgent) || tooMany(ip)) return Response.json({ views: await views(page) });
+    return Response.json({ views: await countView(page, visitorId(ip, userAgent)) });
   } catch {
     return Response.json({ error: 'counts unavailable' }, { status: 503 });
   }
