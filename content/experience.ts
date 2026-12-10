@@ -36,7 +36,7 @@ export const experience: Experience[] = [
     when: 'Jan 2025 – Present',
     bullets: ['Led the design of the printed circuit board (PCB) for the system\’s vehicle control unit (VCU) that manages the solar powered car\’s internal communication using CAN/UART protocols in KiCad.', 
       'Developed deterministic task scheduling firmware with FreeRTOS on an STM32 with CAN message queues as the inter-task communication, adhering to all American Solar Challenge\’s automotive safety regulations/protocols.',
-      'Validated system integration across all subsytems such as the BMS and MPPT, resulting in successful UART to CAN communication, voltage regulation and stable LED indication.',
+      'Validated system integration across all subsystems such as the BMS and MPPT, resulting in successful UART to CAN communication, voltage regulation and stable LED indication.',
       'Oversaw the optimization of legacy C firmware using FreeRTOS, reducing task execution latency by 2% and freeing 5KB of RAM usage to improve real-time responsiveness and reliability of the vehicle\’s control unit.'],
   },
 ];
